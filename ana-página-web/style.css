@@ -1,0 +1,280 @@
+/* ==========================================================================
+   Configurações Gerais e Reset
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    background-color: #f4f7f6;
+    color: #333;
+}
+
+a {
+    text-decoration: none;
+    color: #006430;
+    font-weight: bold;
+    margin-bottom: 15px;
+    color: #ffcc00;
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: #ffcc00;
+}
+
+hr {
+    border: 0;
+    height: 1px;
+    background: #e0e0e0;
+    margin-bottom: 15px;
+    color: #ffcc00;
+    margin: 40px 0;
+}
+
+/* ==========================================================================
+   Cabeçalho (Header) e Navegação
+   ========================================================================== */
+header {
+    background-color: #006430; /* Verde Estádio */
+    color: #ffffff;
+    padding: 20px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    margin-bottom: 15px;
+    color: #ffcc00;
+    z-index: 1000;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+header .logo h1 {
+    font-size: 24px;
+    color: #ffcc00; /* Amarelo Ouro */
+}
+
+header nav ul {
+    list-style: none;
+    display: flex;
+}
+
+    margin-bottom: 15px;
+    color: #ffcc00;
+header nav ul li {
+    margin-left: 20px;
+}
+
+header nav ul li a {
+    color: #ffffff;
+    font-size: 16px;
+    padding: 5px 10px;
+    border-bottom: 2px solid transparent;
+}
+
+header nav ul li a:hover {
+    color: #ffcc00;
+    border-bottom: 2px solid #ffcc00;
+}
+
+/* ==========================================================================
+   Banner de Destaque (Hero)
+   ========================================================================== */
+.hero {
+    background: linear-gradient(rgba(0, 100, 48, 0.85), rgba(0, 70, 30, 0.9)), 
+                url('https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=1350&q=80') no-repeat center center/cover;
+    color: #ffffff;
+    text-align: center;
+    padding: 100px 20px;
+}
+
+.hero h2 {
+    font-size: 36px;
+    margin-bottom: 15px;
+    color: #ffcc00;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.hero p {
+    font-size: 18px;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+/* ==========================================================================
+   Conteúdo Principal e Seções
+   ========================================================================== */
+main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+section h2 {
+    font-size: 28px;
+    color: #006430;
+    margin-bottom: 25px;
+    position: relative;
+    padding-bottom: 10px;
+}
+
+section h2::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 60px;
+    height: 4px;
+    background-color: #ffcc00;
+    border-radius: 2px;
+}
+
+/* Grid de Posts do Blog */
+.posts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.post-card {
+    background: #ffffff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.post-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+}
+
+.post-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.post-card h3 {
+    font-size: 20px;
+    padding: 15px 20px 5px 20px;
+    color: #222;
+}
+
+.post-card .post-meta {
+    font-size: 12px;
+    color: #777;
+    padding: 0 20px;
+    margin-bottom: 10px;
+}
+
+.post-card p:not(.post-meta) {
+    padding: 0 20px 20px 20px;
+    color: #555;
+    font-size: 15px;
+}
+
+.post-card a {
+    display: inline-block;
+    margin: 0 20px 20px 20px;
+    padding: 8px 16px;
+    background-color: #006430;
+    color: #ffffff;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.post-card a:hover {
+    background-color: #ffcc00;
+    color: #006430;
+}
+
+/* ==========================================================================
+   Tabela de Classificação
+   ========================================================================== */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background: #ffffff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+th, td {
+    padding: 15px;
+    text-align: left;
+}
+
+th {
+    background-color: #006430;
+    color: #ffffff;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 14px;
+}
+
+tr {
+    border-bottom: 1px solid #eeeeee;
+}
+
+tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+tr:hover {
+    background-color: #f1f5f3;
+}
+
+/* ==========================================================================
+   Rodapé (Footer)
+   ========================================================================== */
+footer {
+    background-color: #111111;
+    color: #ffffff;
+    text-align: center;
+    padding: 30px 20px;
+    margin-top: 60px;
+    font-size: 14px;
+}
+
+footer p {
+    margin-bottom: 8px;
+}
+
+footer p:last-child {
+    color: #ffcc00;
+}
+
+/* ==========================================================================
+   Responsividade (Media Queries)
+   ========================================================================== */
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    header nav ul {
+        margin-top: 15px;
+    }
+
+    header nav ul li {
+        margin: 0 10px;
+    }
+
+    .hero h2 {
+        font-size: 28px;
+    }
+
+    .hero p {
+        font-size: 16px;
+    }
+}

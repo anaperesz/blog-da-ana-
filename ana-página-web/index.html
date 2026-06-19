@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog da Copa - Tudo sobre o maior espetáculo do futebol</title>
+    
+    <style>
+        /* Configurações Gerais e Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background-color: #f4f7f6;
+            color: #333;
+        }
+
+        a {
+            text-decoration: none;
+            color: #006430;
+            font-weight: bold;
+            transition: color 0.3s ease;
+        }
+
+        a:hover {
+            color: #ffcc00;
+        }
+
+        hr {
+            border: 0;
+            height: 1px;
+            background: #e0e0e0;
+            margin: 40px 0;
+        }
+
+        /* Cabeçalho (Header) e Navegação */
+        header {
+            background-color: #006430; /* Verde Estádio */
+            color: #ffffff;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        header .logo h1 {
+            font-size: 24px;
+            color: #ffcc00; /* Amarelo Ouro */
+        }
+
+        header nav ul {
+            list-style: none;
+            display: flex;
+        }
+
+        header nav ul li {
+            margin-left: 20px;
+        }
+
+        header nav ul li a {
+            color: #ffffff;
+            font-size: 16px;
+            padding: 5px 10px;
+            border-bottom: 2px solid transparent;
+        }
+
+        header nav ul li a:hover {
+            color: #ffcc00;
+            border-bottom: 2px solid #ffcc00;
+        }
+
+        /* Banner de Destaque (Hero) */
+        .hero {
+            background: linear-gradient(rgba(0, 100, 48, 0.85), rgba(0, 70, 30, 0.9)), 
+                        url('https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=1350&q=80') no-repeat center center/cover;
+            color: #ffffff;
+            text-align: center;
+            padding: 100px 20px;
+        }
+
+        .hero h2 {
+            font-size: 36px;
+            margin-bottom: 15px;
+            color: #ffcc00;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Conteúdo Principal e Seções */
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section h2 {
+            font-size: 28px;
+            color: #006430;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        section h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background-color: #ffcc00;
+            border-radius: 2px;
+        }
+
+        /* Barra de Busca */
+        .search-container {
+            margin-bottom: 30px;
+        }
+
+        #search-input {
+            padding: 12px 20px;
+            width: 100%;
+            max-width: 350px;
+            border-radius: 50px;
+            border: 2px solid #e0e0e0;
+            font-size: 15px;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+
+        #search-input:focus {
+            border-color: #006430;
+        }
+
+        /* Grid de Posts do Blog */
+        .posts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .post-card {
+            background: #ffffff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .post-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+
+        .post-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .post-card h3 {
+            font-size: 20px;
+            padding: 15px 20px 5px 20px;
+            color: #222;
+        }
+
+        .post-card .post-meta {
+            font-size: 12px;
+            color: #777;
+            padding: 0 20px;
+            margin-bottom: 10px;
+        }
+
+        .post-card p:not(.post-meta) {
+            padding: 0 20px 20px 20px;
+            color: #555;
+            font-size: 15px;
+        }
+
+        .post-card a {
+            display: inline-block;
+            margin: 0 20px 20px 20px;
+            padding: 8px 16px;
+            background-color: #006430;
+            color: #ffffff;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        .post-card a:hover {
+            background-color: #ffcc00;
+            color: #006430;
+        }
+
+        /* Tabela de Classificação */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background: #ffffff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #006430;
+            color: #ffffff;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 14px;
+        }
+
+        tr {
+            border-bottom: 1px solid #eeeeee;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        tr:hover {
+            background-color: #f1f5f3;
+        }
+
+        /* Rodapé (Footer) */
+        footer {
+            background-color: #111111;
+            color: #ffffff;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 60px;
+            font-size: 14px;
+        }
+
+        footer p {
+            margin-bottom: 8px;
+        }
+
+        footer p:last-child {
+            color: #ffcc00;
+        }
+
+        /* Responsividade (Media Queries) */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            header nav ul {
+                margin-top: 15px;
+            }
+
+            header nav ul li {
+                margin: 0 10px;
+            }
+
+            .hero h2 {
+                font-size: 28px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <h1>🏆 Diário da Copa</h1>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#inicio">Início</a></li>
+                <li><a href="#noticias">Notícias</a></li>
+                <li><a href="#tabela">Tabela</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        
+        <section id="inicio" class="hero">
+            <h2>O Coração do Mundo Bate no Ritmo do Futebol!</h2>
+            <p>Acompanhe análises, resultados, bastidores e tudo o que rola no maior torneio do planeta.</p>
+        </section>
+
+        <hr>
+
+        <section id="noticias" class="posts-container">
+            <h2>Últimas do Blog</h2>
+            
+            <div class="search-container">
+                <input type="text" id="search-input" placeholder="Buscar artigos por título...">
+            </div>
+            
+            <div class="posts-grid">
+                <article class="post-card">
+                    <img src="https://images.unsplash.com/photo-1544698310-74ea9d1c8258?auto=format&fit=crop&w=600&q=80" alt="Estádio da Copa">
+                    <h3>Os favoritos ao título deste ano</h3>
+                    <p class="post-meta">Postado em 19 de Junho de 2026 por Lucas Silva</p>
+                    <p>Analisamos as seleções mais fortes, os craques em destaque e quem tem mais chances de levantar a taça...</p>
+                    <a href="#">Ler mais</a>
+                </article>
+
+                <article class="post-card">
+                    <img src="https://images.unsplash.com/photo-1518063319789-7217e6706b04?auto=format&fit=crop&w=600&q=80" alt="Bola de futebol">
+                    <h3>Grandes zebras da história das Copas</h3>
+                    <p class="post-meta">Postado em 18 de Junho de 2026 por Mariana Souza</p>
+                    <p>Nem sempre o favorito vence. Relembre os jogos mais surpreendentes que chocaram o mundo do futebol.</p>
+                    <a href="#">Ler mais</a>
+                </article>
+            </div>
+        </section>
+
+        <hr>
+
+        <section id="tabela">
+            <h2>Classificação Geral (Fase de Grupos)</h2>
+            <p style="margin-bottom: 20px; color: #666;">Fique de olho em como estão os grupos dos principais favoritos.</p>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Posição</th>
+                        <th>Seleção</th>
+                        <th>Pontos</th>
+                        <th>Vitórias</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>1º</strong></td>
+                        <td>🇧🇷 Brasil</td>
+                        <td>6</td>
+                        <td>2</td>
+                    </tr>
+                    <tr>
+                        <td><strong>2º</strong></td>
+                        <td>🇫🇷 França</td>
+                        <td>4</td>
+                        <td>1</td>
+                    </tr>
+                    <tr>
+                        <td><strong>3º</strong></td>
+                        <td>🇦🇷 Argentina</td>
+                        <td>3</td>
+                        <td>1</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+    </main>
+
+    <hr>
+
+    <footer id="contato">
+        <p>&copy; 2026 Diário da Copa. Desenvolvido por um fã de futebol.</p>
+        <p>Contato: contato@blogdacopa.com</p>
+    </footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            
+            // 1. SISTEMA DE BUSCA DE POSTS
+            const searchInput = document.getElementById("search-input");
+            const postCards = document.querySelectorAll(".post-card");
+
+            if (searchInput) {
+                searchInput.addEventListener("input", (e) => {
+                    const searchTerm = e.target.value.toLowerCase();
+
+                    postCards.forEach(card => {
+                        const title = card.querySelector("h3").textContent.toLowerCase();
+                        
+                        if (title.includes(searchTerm)) {
+                            card.style.display = "block";
+                        } else {
+                            card.style.display = "none";
+                        }
+                    });
+                });
+            }
+
+            // 2. SIMULAÇÃO DE LEITURA DO ARTIGO
+            const readMoreButtons = document.querySelectorAll(".post-card a");
+
+            readMoreButtons.forEach(button => {
+                button.addEventListener("click", (e) => {
+                    e.preventDefault();
+                    const postTitle = button.parentElement.querySelector("h3").textContent;
+                    alert(`⚽ Você clicou para ler: "${postTitle}"\n\nEm um sistema real, você seria redirecionado para a página completa do artigo!`);
+                });
+            });
+
+            // 3. ROLAGEM SUAVE PARA OS LINKS DO MENU
+            const navLinks = document.querySelectorAll("header nav ul li a");
+
+            navLinks.forEach(link => {
+                link.addEventListener("click", (e) => {
+                    const targetId = link.getAttribute("href");
+
+                    if (targetId.startsWith("#")) {
+                        e.preventDefault();
+                        const targetSection = document.querySelector(targetId);
+                        
+                        if (targetSection) {
+                            targetSection.scrollIntoView({
+                                behavior: "smooth",
+                                block: "start"
+                            });
+                        }
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
+
